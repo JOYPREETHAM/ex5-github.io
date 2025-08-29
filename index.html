@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎬 Movie Bank EMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🎬 Movie Loan EMI Calculator</h1>
+    <p class="tagline">“Finance like a blockbuster – calculate your EMI!”</p>
+
+    <div class="calculator">
+        <input type="number" id="loanAmount" placeholder="Enter Loan Amount (₹)">
+        <input type="number" id="annualRate" placeholder="Enter Annual Interest Rate (%)">
+        <input type="number" id="loanYears" placeholder="Enter Tenure (Years)"><br>
+       
+        <button onclick="calculateEMI()">🎥 Calculate EMI</button>
+
+        <div id="result"></div>
+    </div>
+
+    <div class="movie-quote">“Every EMI is a scene in your financial story!”</div>
+
+    <script>
+        function calculateEMI() {
+            const P = parseFloat(document.getElementById('loanAmount').value);
+            const annualRate = parseFloat(document.getElementById('annualRate').value);
+            const years = parseFloat(document.getElementById('loanYears').value);
+
+            if (isNaN(P) || isNaN(annualRate) || isNaN(years) || P <= 0 || annualRate <= 0 || years <= 0) {
+                document.getElementById('result').innerHTML = "🎬 Please enter valid values!";
+                return;
+            }
+
+            const N = years * 12; // Convert years to months
+            const R = annualRate / 12 / 100; // Monthly interest rate
+
+            const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+
+            document.getElementById('result').innerHTML = `🎬 Your Monthly EMI: ₹${emi.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
